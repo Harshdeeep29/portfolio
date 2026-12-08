@@ -124,35 +124,24 @@ function SectionHeading({ eyebrow, title, description }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="Harshdeep Gorade home">
-          HG<span>.</span>
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
+        <a className="brand" href="#top" onClick={closeMenu} aria-label="Harshdeep Gorade home">HG<span>.</span></a>
+        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           <span></span><span></span>
         </button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          {navItems.map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>
-          ))}
+          {navItems.map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
         </nav>
       </header>
 
       <main id="top">
         <section className="hero section-wrap">
           <div className="hero-copy">
-            <div className="availability"><span className="status-dot"></span> Open to relevant opportunities</div>
+            <div className="availability"><span className="status-dot"></span> SOFTWARE DEVELOPMENT · TEST AUTOMATION</div>
             <p className="eyebrow">HELLO, I'M</p>
             <h1>Harshdeep<br /><span>Gorade.</span></h1>
             <h2>{profile.role}</h2>
@@ -161,13 +150,10 @@ function App() {
               <a className="button button-primary" href="#projects">Explore my work <span>↗</span></a>
               <a className="button button-quiet" href={`mailto:${profile.email}`}>Get in touch</a>
             </div>
-            <div className="hero-meta">
-              <span>{profile.location}</span><span>1.1+ years experience</span>
-            </div>
+            <div className="hero-meta"><span>{profile.location}</span><span>1.1+ years experience</span></div>
           </div>
           <div className="hero-art" aria-label="Decorative initials graphic">
-            <div className="art-orbit orbit-one"></div>
-            <div className="art-orbit orbit-two"></div>
+            <div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div>
             <div className="art-core">H<span>G</span></div>
             <div className="art-caption"><span>BUILD</span><span>·</span><span>TEST</span><span>·</span><span>IMPROVE</span></div>
             <div className="art-index">01 / DEVELOPER PROFILE</div>
@@ -182,7 +168,7 @@ function App() {
             <div className="about-detail">
               <p>{profile.summary}</p>
               <div className="quick-facts">
-                <div><strong>01.1+</strong><span>Years of experience<br />as stated in my resume</span></div>
+                <div><strong>1.1+</strong><span>Years of experience<br />as stated in my resume</span></div>
                 <div><strong>03</strong><span>Professional<br />experiences</span></div>
                 <div><strong>02</strong><span>Certifications<br />listed in my resume</span></div>
               </div>
@@ -207,13 +193,12 @@ function App() {
         </section>
 
         <section className="section-wrap content-section" id="projects">
-          <SectionHeading eyebrow="03 — SELECTED WORK" title="Projects" description="A selection of applications and systems from my resume and existing public GitHub portfolio." />
+          <SectionHeading eyebrow="03 — SELECTED WORK" title="Projects" description="Projects from my resume and existing public GitHub repositories." />
           <div className="project-grid">
             {projects.map((project, index) => (
               <article className="project-card" key={project.name}>
                 <div className="project-card-top"><span>0{index + 1}</span><span>{project.label}</span></div>
-                <h3>{project.name}</h3>
-                <p className="project-description">{project.description}</p>
+                <h3>{project.name}</h3><p className="project-description">{project.description}</p>
                 <div className="tag-list">{project.stack.map(item => <span className="tag" key={item}>{item}</span>)}</div>
                 <ul className="project-highlights">{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
                 <a className="text-link" href={project.github} target="_blank" rel="noreferrer">View source on GitHub <span>↗</span></a>
@@ -225,12 +210,7 @@ function App() {
         <section className="section-wrap content-section" id="skills">
           <SectionHeading eyebrow="04 — TOOLKIT" title="Technical skills" description="Technologies and practices listed in my current resume." />
           <div className="skills-grid">
-            {skills.map(group => (
-              <article className="skill-card" key={group.title}>
-                <h3>{group.title}</h3>
-                <div className="tag-list">{group.items.map(item => <span className="tag" key={item}>{item}</span>)}</div>
-              </article>
-            ))}
+            {skills.map(group => <article className="skill-card" key={group.title}><h3>{group.title}</h3><div className="tag-list">{group.items.map(item => <span className="tag" key={item}>{item}</span>)}</div></article>)}
           </div>
         </section>
 
@@ -238,27 +218,20 @@ function App() {
           <SectionHeading eyebrow="05 — EDUCATION" title="Education & certifications" />
           <div className="education-grid">
             <article className="education-card">
-              <span className="card-kicker">2021 — 2025</span>
-              <h3>Bachelor of Technology</h3>
-              <p className="degree">Information Technology</p>
+              <span className="card-kicker">2021 — 2025</span><h3>Bachelor of Technology</h3><p className="degree">Information Technology</p>
               <p>Vasantdada Patil Pratishthan's College of Engineering and Visual Arts</p>
               <strong className="gpa">GPA · 7.75 / 10</strong>
               <p className="coursework">Relevant coursework: Data Structures, DBMS, Object-Oriented Programming, SDLC, Web Technologies, Operating Systems.</p>
             </article>
             <article className="education-card">
-              <span className="card-kicker">CERTIFICATIONS</span>
-              <h3>Continuous learning</h3>
+              <span className="card-kicker">CERTIFICATIONS</span><h3>Continuous learning</h3>
               <ul className="cert-list">{certifications.map(cert => <li key={cert}>{cert}</li>)}</ul>
             </article>
           </div>
         </section>
 
         <section className="section-wrap contact-section" id="contact">
-          <div>
-            <span className="eyebrow">06 — CONTACT</span>
-            <h2>Let's build<br /><span>something useful.</span></h2>
-            <p>Have an opportunity or a project in mind? I'd be happy to connect.</p>
-          </div>
+          <div><span className="eyebrow">06 — CONTACT</span><h2>Let's build<br /><span>something useful.</span></h2><p>Have an opportunity or a project in mind? I'd be happy to connect.</p></div>
           <div className="contact-links">
             <a href={`mailto:${profile.email}`}><span>Email</span><strong>{profile.email}</strong><b>↗</b></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>Connect with me</strong><b>↗</b></a>
@@ -269,9 +242,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand" href="#top">HG<span>.</span></a>
-        <p>Designed and built by Harshdeep Gorade.</p>
-        <span>© {new Date().getFullYear()} · All rights reserved</span>
+        <a className="brand" href="#top">HG<span>.</span></a><p>Designed and built by Harshdeep Gorade.</p><span>© {new Date().getFullYear()} · All rights reserved</span>
       </footer>
     </div>
   );
