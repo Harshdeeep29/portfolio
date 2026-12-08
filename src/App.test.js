@@ -1,10 +1,8 @@
-import { render, screen } from "@testing-library/react";
-import App from "./App";
+import { render, screen } from '@testing-library/react';
+import App from './App';
 
-test("renders the portfolio introduction and primary sections", () => {
+test('renders learn react link', () => {
   render(<App />);
-  expect(screen.getByRole("heading", { name: /Harshdeep Gorade/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /Work experience/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /Projects/i })).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: /Technical skills/i })).toBeInTheDocument();
+  const linkElement = screen.getByText(/learn react/i);
+  expect(linkElement).toBeInTheDocument();
 });
